@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StarDeck - Galactic Tutor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #1a0b3d, #0f0a1f);
+      font-family: 'Inter', sans-serif;
+    }
+    .nav-link {
+      position: relative;
+      transition: all 0.3s;
+    }
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(to right, #a855f7, #22d3ee);
+      border-radius: 3px;
+    }
+    .chat-bubble-ai { background: #1f2937; }
+    .chat-bubble-user { background: linear-gradient(135deg, #7c3aed, #3b82f6); }
+  </style>
+</head>
+<body class="min-h-screen text-white">
+
+  <!-- Top Navigation -->
+  <nav class="bg-black/90 backdrop-blur-md border-b border-purple-500/30 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-cyan-400 rounded-2xl flex items-center justify-center text-2xl">👽</div>
+        <h1 class="text-3xl font-bold tracking-tight">StarDeck</h1>
+      </div>
+
+      <div class="flex items-center gap-10 text-lg font-medium">
+        <a href="#" onclick="switchTab(0)" class="nav-link" id="nav-0">Asosiy</a>
+        <a href="#" onclick="switchTab(1)" class="nav-link" id="nav-1">Scan</a>
+        <a href="#" onclick="switchTab(2)" class="nav-link active" id="nav-2">AI Chat</a>
+        <a href="#" onclick="switchTab(3)" class="nav-link" id="nav-3">Rank</a>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="bg-slate-900 px-5 py-2 rounded-3xl flex items-center gap-2">
+          <span class="text-yellow-400 font-bold">1,250</span>
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="w-9 h-9 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center cursor-pointer">👨‍🚀</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto px-8 py-8">
+
+    <!-- ==================== ASOSIY ==================== -->
+    <div id="section-0" class="section">
+      <div class="text-center py-20">
+        <h1 class="text-6xl font-bold mb-4">Galactic Tutor</h1>
+        <p class="text-3xl text-cyan-400">Uy Vazifasi Yordamchisi</p>
+        <button onclick="switchTab(2)" 
+                class="mt-10 px-12 py-6 bg-gradient-to-r from-purple-600 to-cyan-500 rounded-3xl text-2xl font-bold hover:scale-105 transition">
+          AI bilan boshlash
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== SCAN ==================== -->
+    <div id="section-1" class="section hidden">
+      <div class="bg-slate-900 rounded-3xl p-12 text-center">
+        <h2 class="text-5xl font-bold mb-6">📸 AI Homework Scanner</h2>
+        <p class="text-xl text-slate-400 mb-10">Uy vazifangizni suratga oling yoki yuklang</p>
+        <div class="border-4 border-dashed border-purple-500 rounded-3xl w-96 h-80 mx-auto flex flex-col items-center justify-center">
+          <i class="fas fa-cloud-upload-alt text-6xl text-purple-400 mb-4"></i>
+          <p class="text-lg">Rasmni bu yerga tashlang yoki</p>
+          <button class="mt-6 px-10 py-4 bg-purple-600 rounded-2xl">Kamerani ochish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== AI CHAT (Yangi dizayn) ==================== -->
+    <div id="section-2" class="section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left Sidebar -->
+        <div class="lg:col-span-3 bg-slate-900/80 rounded-3xl p-6">
+          <button onclick="newChat()" 
+                  class="w-full py-4 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-3xl font-bold text-lg mb-6">
+            + Yangi Suhbat
+          </button>
+          
+          <h3 class="text-slate-400 mb-4">Suhbatlar</h3>
+          <div class="space-y-2 text-sm">
+            <div class="bg-slate-800 px-4 py-3 rounded-2xl cursor-pointer">2x + 5 = 15 ni yechish</div>
+            <div class="bg-slate-800 px-4 py-3 rounded-2xl cursor-pointer">Kvadrat tenglamalar</div>
+            <div class="bg-slate-800 px-4 py-3 rounded-2xl cursor-pointer">Nyuton qonuni</div>
+          </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="lg:col-span-9 bg-slate-900 rounded-3xl p-6 flex flex-col h-[650px]">
+          <!-- Chat Header -->
+          <div class="flex items-center gap-4 pb-5 border-b border-slate-700">
+            <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-cyan-400 rounded-2xl flex items-center justify-center text-3xl">🧠</div>
+            <div>
+              <h2 class="text-2xl font-bold">Galactic Tutor</h2>
+              <p class="text-emerald-400 flex items-center gap-2">
+                <span class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></span>
+                AI ONLINE
+              </p>
+            </div>
+          </div>
+
+          <!-- Messages -->
+          <div id="chat-messages" class="flex-1 overflow-y-auto py-6 space-y-6"></div>
+
+          <!-- Quick Suggestions -->
+          <div class="flex flex-wrap gap-2 mb-4">
+            <button onclick="quickSuggestion(this)" class="text-sm bg-slate-800 hover:bg-slate-700 px-5 py-2.5 rounded-2xl">2x + 5 = 15 ni yech</button>
+            <button onclick="quickSuggestion(this)" class="text-sm bg-slate-800 hover:bg-slate-700 px-5 py-2.5 rounded-2xl">x² - 5x + 6 = 0</button>
+            <button onclick="quickSuggestion(this)" class="text-sm bg-slate-800 hover:bg-slate-700 px-5 py-2.5 rounded-2xl">Fizika: Nyuton qonuni</button>
+          </div>
+
+          <!-- Input -->
+          <div class="bg-slate-800 rounded-3xl p-3 flex items-center gap-3">
+            <button onclick="voiceInput()" class="text-cyan-400 px-4"><i class="fas fa-microphone text-2xl"></i></button>
+            <input id="chat-input" type="text" placeholder="Savolingizni yozing yoki formulani yuboring..." 
+                   class="flex-1 bg-transparent outline-none text-lg px-4">
+            <button onclick="sendMessage()" 
+                    class="bg-gradient-to-r from-purple-500 to-cyan-500 px-8 py-3 rounded-3xl font-semibold hover:scale-105 transition">
+              Yuborish →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RANK ==================== -->
+    <div id="section-3" class="section hidden text-center py-20">
+      <h2 class="text-6xl font-bold mb-4">🏆 Sizning Reytingingiz</h2>
+      <p class="text-4xl text-yellow-400">248-o‘rin</p>
+      <p class="text-slate-400 mt-4">Yana 52 ball to‘plang va Top-100 ga kiring!</p>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(n) {
+      document.querySelectorAll('.section').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.getElementById(`section-${n}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+      document.getElementById(`nav-${n}`).classList.add('active');
+    }
+
+    function addMessage(text, isUser = false) {
+      const container = document.getElementById('chat-messages');
+      const msg = document.createElement('div');
+      msg.className = `flex ${isUser ? 'justify-end' : ''}`;
+      msg.innerHTML = isUser ? `
+        <div class="max-w-[70%] chat-bubble-user p-5 rounded-3xl rounded-tr-none">${text}</div>
+      ` : `
+        <div class="max-w-[70%] chat-bubble-ai p-5 rounded-3xl rounded-tl-none">${text}</div>
+      `;
+      container.appendChild(msg);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chat-input');
+      if (!input.value.trim()) return;
+      addMessage(input.value, true);
+      const question = input.value;
+      input.value = '';
+
+      setTimeout(() => {
+        let answer = "Bu savolni yechish uchun yordam beraman!";
+        if (question.includes("2x + 5")) answer = "2x = 10 → <strong>x = 5</strong>";
+        addMessage(answer);
+      }, 800);
+    }
+
+    function quickSuggestion(btn) {
+      addMessage(btn.textContent, true);
+      setTimeout(() => {
+        addMessage("Yechim tayyorlanmoqda...");
+      }, 500);
+    }
+
+    function voiceInput() {
+      addMessage("🎤 Ovozli buyruq: 2x + 5 = 15 ni yech", true);
+      setTimeout(() => addMessage("Yaxshi! Keling bosqichma-bosqich yechamiz..."), 700);
+    }
+
+    function newChat() {
+      if (confirm("Yangi suhbat ochilsinmi?")) {
+        document.getElementById('chat-messages').innerHTML = '';
+        addMessage("Salom! Men <strong>Galactic Tutor</strong>. Bugun qanday yordam bera olaman?", false);
+      }
+    }
+
+    // Enter bilan yuborish
+    document.getElementById('chat-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    // Ilova yuklanganda boshlang'ich xabar
+    window.onload = () => {
+      addMessage("Salom! Men Galactic Tutor — sizning shaxsiy AI o‘qituvchingiz. Matematika, Fizika yoki boshqa fanlardan savol bering!", false);
+    };
+  </script>
+</body>
+</html>
